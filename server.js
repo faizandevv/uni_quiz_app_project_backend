@@ -5,8 +5,11 @@ const connectDB = require("./config/db");
 
 const userRoutes = require("./routes/userRoutes");
 const quizRoutes = require("./routes/quizRoutes");
+const { apiLimiter } = require("./middleware/rateLimitMiddleware");
 
 const app = express();
+
+app.set("trust proxy", 1);
 
 connectDB();
 
@@ -16,6 +19,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use("/api", apiLimiter);
 
 app.get("/", (req, res) => {
   res.send("Quiz API is running");

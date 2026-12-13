@@ -8,9 +8,10 @@ const {
   getLeaderboard,
 } = require("../controllers/userController");
 const { protect } = require("../middleware/authMiddleware");
+const { authLimiter } = require("../middleware/rateLimitMiddleware");
 
-router.post("/signup", signup);
-router.post("/login", login);
+router.post("/signup", authLimiter, signup);
+router.post("/login", authLimiter, login);
 router.get("/profile", protect, getProfile);
 router.get("/leaderboard", protect, getLeaderboard);
 
